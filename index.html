@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BentaPH — Digital Products Marketplace</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3e9d7;color:#2b1d12;font-family:Georgia,'Times New Roman',serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}
+:root{--cream:#fbf6ea;--paper:#fffdf7;--ink:#2b1d12;--brown:#3a2415;--rust:#9a3b16;--line:#d8c6a8;--muted:#7d6a55}
+.top{position:sticky;top:0;z-index:50;background:rgba(251,246,234,.96);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;gap:14px;align-items:center}
+.logo{font-size:30px;font-weight:900;font-style:italic;white-space:nowrap}.logo span{color:var(--rust)}
+.search{flex:1;display:flex;background:#fff;border:1px solid var(--line)} .search input{flex:1;border:0;padding:12px;background:transparent;outline:0;min-width:0}
+.btn{background:var(--brown);color:#fff;border:1px solid var(--brown);padding:11px 16px;font-weight:700}.btn.rust{background:var(--rust);border-color:var(--rust)}.btn.ghost{background:transparent;color:var(--ink)}.btn.small{padding:8px 12px}.btn:disabled{opacity:.5}
+.iconbtn{background:#fff;border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center;position:relative}.badge{position:absolute;top:-7px;right:-7px;background:var(--rust);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;display:grid;place-items:center}
+svg.ic{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1280px;margin:auto;padding:22px 18px 90px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:end;padding:26px 0 20px;border-bottom:2px solid var(--ink)}
+.hero h1{font-size:clamp(42px,7vw,84px);line-height:.95;margin:0;font-weight:500;letter-spacing:-1px}.hero p{font-style:italic;color:var(--muted);font-size:19px}
+.heroCard{background:var(--brown);color:#f7ead2;padding:22px}.heroCard b{font-size:34px}.heroCard div{display:flex;gap:24px;flex-wrap:wrap}.heroCard small{display:block;color:#d8c6a8}
+.cats{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.pill{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:8px 15px;letter-spacing:1px;text-transform:uppercase;font-size:12px;font-weight:700}.pill.on{background:var(--ink);color:#fff}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:26px}.side{border-right:1px solid var(--line);padding-right:20px}.side h3{text-transform:uppercase;letter-spacing:1px;font-size:13px}.side button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 4px;border-bottom:1px dotted var(--line)}.side button.on{color:var(--rust);font-weight:900}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.toolbar select{padding:10px;background:#fff;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}.card{background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}.cover{height:150px;display:grid;place-items:center;color:#fff;font-weight:900;letter-spacing:2px;font-size:22px;text-align:center;padding:14px;background-size:cover;background-position:center}
+.cardBody{padding:15px;display:flex;flex-direction:column;gap:7px;flex:1}.card h3{margin:0;font-size:19px}.meta{color:var(--muted);font-size:13px}.priceRow{margin-top:auto;display:flex;justify-content:space-between;align-items:center}.price{color:var(--rust);font-weight:900;font-size:21px}.tag{align-self:flex-start;font-size:10px;letter-spacing:1px;border:1px solid var(--line);padding:3px 6px;text-transform:uppercase}
+.view{display:none}.view.on{display:block}.panel{background:var(--paper);border:1px solid var(--line);padding:22px;margin:18px 0}.panel h2{margin-top:0;font-size:34px;font-weight:500}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form label{font-size:13px;text-transform:uppercase;letter-spacing:1px}.form input,.form select,.form textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);background:#fff}.full{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:var(--brown);color:#fff;padding:18px}.stat b{font-size:30px;display:block}.stat span{color:#d8c6a8}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1px solid var(--line);padding:11px;text-align:left;vertical-align:top}th{text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:28px}.detail .cover{height:360px;font-size:38px}.notice{background:#fff3d6;border:1px solid #e3c47c;padding:14px}.muted{color:var(--muted)} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cartItem{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}.thumb{width:76px;height:64px;display:grid;place-items:center;color:#fff;font-weight:900;background-size:cover;background-position:center;text-align:center;padding:5px}
+.bottomnav{display:none}.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;z-index:99;display:none;max-width:92vw;text-align:center}
+footer{border-top:2px solid var(--ink);padding:24px 18px 100px;text-align:center;color:var(--muted)}
+@media(max-width:820px){.top{flex-wrap:wrap}.logo{font-size:27px}.search{order:3;flex-basis:100%}.wrap{padding:14px 14px 96px}.hero{grid-template-columns:1fr;padding-top:14px}.hero h1{font-size:46px}.layout{grid-template-columns:1fr}.side{display:none}.grid{grid-template-columns:1fr}.card{flex-direction:row}.cover{width:112px;height:auto;min-height:132px;font-size:13px;word-break:break-word;letter-spacing:1px}.detail{grid-template-columns:1fr}.detail .cover{height:240px;width:100%}.form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.sellTop{display:none}
+.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--cream);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.bottomnav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted)}.bottomnav button.on{color:var(--rust);font-weight:900}table{font-size:13px}th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body>
+<header class="top"><div class="logo">Benta<span>PH</span></div>
+<div class="search"><input id="q" placeholder="Search digital products..." oninput="renderProducts()"></div>
+<button class="btn sellTop" onclick="go('sell')">+ Sell Product</button>
+<button class="iconbtn" aria-label="Cart" onclick="go('cart')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2l2.4 12h10.8l2-8H7"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><span class="badge" id="cartBadge">0</span></button>
+<button class="btn ghost" id="authBtn" onclick="go('auth')">Login</button></header>
+
+<main class="wrap">
+<section id="view-home" class="view on">
+<div class="hero"><div><h1>IBALIGYA. PALITA.<br>KITA DAYON.</h1><p>Templates, ebooks, courses ug presets gikan sa Pinoy creators.</p>
+<div class="row"><button class="btn rust" onclick="document.getElementById('shop').scrollIntoView()">Shop Products</button><button class="btn ghost" onclick="go('sell')">Start Selling</button></div></div>
+<div class="heroCard"><small>SELLER DASHBOARD — SAMPLE</small><div><span><b>₱12,450</b><small>Earnings</small></span><span><b>128</b><small>Orders</small></span><span><b>14</b><small>Products</small></span></div><p>Sample numbers only. Your real dashboard counts orders saved on this device.</p></div></div>
+<div class="cats" id="catPills"></div>
+<div class="layout" id="shop"><aside class="side"><h3>Categories</h3><div id="sideCats"></div><h3>How it works</h3><p class="muted">1. Choose a product<br>2. Checkout with GCash reference<br>3. Seller verifies payment<br>4. Seller sends the file/link</p><div class="notice"><b>Local demo backend:</b> accounts, listings and orders are saved only in this browser/device for now. Shared listings for all users need a real backend next.</div></aside>
+<div><div class="toolbar"><h2 id="shopTitle" style="margin:0">Trending karon</h2><select id="sort" onchange="renderProducts()"><option value="sold">Most sold</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest</option></select></div>
+<div class="grid" id="grid"></div><p id="empty" class="muted" style="display:none">No products found. Try another search or category.</p></div></div>
+</section>
+
+<section id="view-detail" class="view"><button class="btn ghost small" onclick="go('home')">← Back to shop</button><div class="panel" id="detailBox"></div></section>
+
+<section id="view-cart" class="view"><div class="panel"><h2>Your Cart</h2><div id="cartList"></div><h3 id="cartTotal"></h3><div class="row"><button class="btn rust" onclick="go('checkout')">Checkout</button><button class="btn ghost" onclick="go('home')">Continue shopping</button></div></div></section>
+
+<section id="view-checkout" class="view"><div class="panel"><h2>Checkout — Manual GCash</h2>
+<div class="notice"><b>How to pay:</b> Send the total through GCash to the seller number shown for each product (or message the seller if no number is listed), then enter your GCash reference number below. Order stays <b>Pending verification</b> until the seller confirms. BentaPH does not process GCash payments automatically.</div>
+<div id="checkoutList"></div><h3 id="checkoutTotal"></h3>
+<form class="form" onsubmit="placeOrder(event)">
+<label>Full name<input id="coName" required></label><label>Email<input id="coEmail" type="email" required></label>
+<label>Your GCash number<input id="coGcash" required inputmode="tel" placeholder="09xxxxxxxxx"></label>
+<label>GCash reference number<input id="coRef" required placeholder="Reference from GCash receipt"></label>
+<label class="full">Note to seller<textarea id="coNote" rows="3" placeholder="Optional"></textarea></label>
+<div class="full row"><button class="btn rust">Place Order</button><button type="button" class="btn ghost" onclick="go('cart')">Back to cart</button></div></form></div></section>
+
+<section id="view-auth" class="view"><div class="panel"><h2>Seller Account</h2><p class="muted">Register or login to sell. Account is saved only on this device/browser in this version — do not reuse an important password.</p>
+<div class="row"><button class="btn" id="tabLogin" onclick="authTab('login')">Login</button><button class="btn ghost" id="tabReg" onclick="authTab('reg')">Register</button></div>
+<form class="form" id="loginForm" onsubmit="login(event)" style="margin-top:18px"><label>Email<input id="liEmail" type="email" required></label><label>Password<input id="liPass" type="password" required></label><div class="full"><button class="btn rust">Login</button></div></form>
+<form class="form" id="regForm" onsubmit="register(event)" style="margin-top:18px;display:none">
+<label>Shop / seller name<input id="rgName" required placeholder="JB Graphics"></label><label>Email<input id="rgEmail" type="email" required></label>
+<label>GCash number for buyers<input id="rgGcash" required inputmode="tel" placeholder="09xxxxxxxxx"></label><label>Password<input id="rgPass" type="password" required minlength="6"></label>
+<div class="full"><button class="btn rust">Create Seller Account</button></div></form>
+<div id="sessionBox"></div></div></section>
+
+<section id="view-sell" class="view"><div class="panel"><h2>Seller Dashboard</h2><div id="dashGate"></div><div id="dashBody" style="display:none">
+<div class="stats"><div class="stat"><b id="stEarn">₱0</b><span>Earnings (verified orders)</span></div><div class="stat"><b id="stOrders">0</b><span>Orders</span></div><div class="stat"><b id="stProducts">0</b><span>Your products</span></div><div class="stat"><b id="stPending">0</b><span>Pending verification</span></div></div>
+<h3 style="margin-top:28px">+ Add Product</h3>
+<form class="form" onsubmit="addProduct(event)">
+<label>Product title<input id="pTitle" required placeholder="Canva Templates Pro Pack"></label>
+<label>Category<select id="pCat"></select></label>
+<label>Price (₱)<input id="pPrice" type="number" min="1" required></label>
+<label>Cover label<input id="pLabel" placeholder="CANVA"></label>
+<label class="full">Description<textarea id="pDesc" rows="4" required placeholder="What is included, file format, how buyer receives it..."></textarea></label>
+<label class="full">Cover image upload<input id="pCover" type="file" accept="image/*" onchange="previewCover(event)"><span class="muted">Optional. If none, a colored editorial cover is used.</span></label>
+<div class="full"><img id="coverPrev" style="display:none;max-height:180px;border:1px solid var(--line)"></div>
+<div class="full"><button class="btn rust">Publish Product</button></div></form>
+<h3>Your Products</h3><div id="myProducts"></div>
+<h3>Orders for your products</h3><div id="sellerOrders"></div>
+</div></div></section>
+
+<section id="view-orders" class="view"><div class="panel"><h2>My Orders</h2><p class="muted">Orders placed on this device.</p><div id="myOrders"></div></div></section>
+
+<section id="view-admin" class="view"><div class="panel"><h2>Admin — SAMPLE</h2><div class="notice"><b>Sample admin view.</b> Numbers below mix sample listings with this device's local data. Real admin needs a shared backend and secure login.</div>
+<div class="stats" style="margin:16px 0"><div class="stat"><b id="adProducts">0</b><span>Listings (local)</span></div><div class="stat"><b id="adOrders">0</b><span>Orders (local)</span></div><div class="stat"><b id="adSellers">0</b><span>Sellers (local)</span></div><div class="stat"><b>₱12,450</b><span>Sample earnings</span></div></div>
+<h3>All listings</h3><div id="adminList"></div></div></section>
+</main>
+<footer>BentaPH — digital products by Pinoy creators.<br><button class="btn ghost small" onclick="go('admin')" style="margin-top:10px">Admin (Sample)</button><p>© 2026 BentaPH. Local-demo version: data stays in this browser until a shared backend is connected.</p></footer>
+
+<nav class="bottomnav" id="bottomNav"></nav><div class="toast" id="toast"></div>
+<script>
+const CATS=['All','Templates','Ebooks','Courses','Presets','Planners','Design Assets'];
+const GRADS=['linear-gradient(135deg,#ff7a59,#ec2c7a)','linear-gradient(135deg,#5b6cff,#9b30ff)','linear-gradient(135deg,#ff8a00,#ff3d47)','linear-gradient(135deg,#00a896,#007f7a)','linear-gradient(135deg,#222,#000)','linear-gradient(135deg,#2196f3,#00c2c7)','linear-gradient(135deg,#8a5a2b,#5b3413)','linear-gradient(135deg,#7b1e3b,#c94f6d)'];
+const seed=[
+['Ultimate Planner Bundle','Planners',299,'Maria Creates',4.9,2300,'ULTIMATE','Daily, weekly, budget and habit planner pages. Printable PDF + Canva editable version.'],
+['Canva Templates Pro Pack','Templates',499,'JB Graphics',5.0,1800,'CANVA','120 social media, poster and invitation templates. Editable in free Canva.'],
+['Lightroom Presets — Pinoy','Presets',199,'Lens ni Juan',4.8,3100,'LIGHTROOM','25 mobile presets for Pinoy skin tones, beach, food and night shots.'],
+['Ebook: Freelance Starter','Ebooks',349,'Ana Writes',4.9,960,'EBOOK','Step-by-step guide to your first freelance client, pricing and portfolio.'],
+['Notion Life OS Template','Templates',399,'ProductivePH',5.0,1200,'NOTION','Tasks, goals, finance and habit dashboard in one Notion workspace.'],
+['Resume Templates Pack','Templates',149,'CareerBoost',4.7,2700,'RESUME','15 ATS-friendly resume templates with cover letter pages.'],
+['CapCut Editing Course','Courses',899,'EditMaster PH',4.9,740,'CAPCUT','Beginner to pro short-form editing lessons with practice files.'],
+['Wedding Invitation Suite','Design Assets',599,'Kasal Designs',4.8,430,'KASAL','Invitation, RSVP and thank-you card templates, print-ready.'],
+['Student Budget Planner','Planners',129,'Tipid Student',4.8,1500,'TIPID','Allowance tracker, savings goals and expense sheets for students.'],
+['Logo Design Assets Vol. 1','Design Assets',749,'Studio Marka',4.9,380,'LOGO','Vector shapes, badges and typography layouts for logo projects.'],
+['English Speaking Ebook','Ebooks',249,'Speak Up PH',4.6,880,'ENGLISH','Daily speaking drills and common interview answers.'],
+['Facebook Ads Mini Course','Courses',649,'Ads ni Carlo',4.7,520,'ADS','Set up, target and read your first Facebook ad campaign.']
+].map((s,i)=>({id:'seed'+i,title:s[0],cat:s[1],price:s[2],seller:s[3],rating:s[4],sold:s[5],label:s[6],desc:s[7],grad:GRADS[i%GRADS.length],cover:'',sample:true,gcash:'',created:Date.now()-i*86400000}));
+let db;try{db=JSON.parse(localStorage.getItem('bentaph_v1'))}catch(e){}
+if(!db||!db.products)db={users:[],session:'',products:seed,cart:[],orders:[]};
+let cat='All',coverData='';
+const $=id=>document.getElementById(id), peso=n=>'₱'+Number(n||0).toLocaleString('en-PH');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem('bentaph_v1',JSON.stringify(db))}catch(e){toast('Storage full — cover image may be too large.')}}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function me(){return db.users.find(u=>u.email===db.session)}
+function coverStyle(p){return p.cover?`background-image:url(${p.cover})`:`background:${p.grad||GRADS[0]}`}
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('view-'+v).classList.add('on');window.scrollTo({top:0});renderNav(v);if(v==='cart')renderCart();if(v==='checkout')renderCheckout();if(v==='sell')renderDash();if(v==='orders')renderOrders();if(v==='admin')renderAdmin();if(v==='auth')renderAuth()}
+const NAV=[['home','Home','M3 11l9-8 9 8M5 10v10h14V10'],['home','Search','M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l5 5'],['sell','Sell','M12 5v14M5 12h14'],['orders','Orders','M4 6h16v12H4zM4 10h16'],['auth','Profile','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 5-6 8-6s6.5 2 8 6']];
+function renderNav(active){$('bottomNav').innerHTML=NAV.map(n=>`<button class="${active===n[0]&&n[1]!=='Search'?'on':''}" onclick="go('${n[0]}')${n[1]==='Search'?";setTimeout(()=>document.getElementById('q').focus(),50)":''}"><svg class="ic" viewBox="0 0 24 24"><path d="${n[2]}"/></svg>${n[1]}</button>`).join('')}
+function renderCats(){$('catPills').innerHTML=CATS.map(c=>`<button class="pill ${cat===c?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');$('sideCats').innerHTML=CATS.map(c=>`<button class="${cat===c?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');$('pCat').innerHTML=CATS.slice(1).map(c=>`<option>${c}</option>`).join('')}
+function setCat(c){cat=c;renderCats();renderProducts();go('home')}
+function renderProducts(){const q=($('q').value||'').toLowerCase();let list=db.products.filter(p=>(cat==='All'||p.cat===cat)&&(p.title+' '+p.seller+' '+p.cat).toLowerCase().includes(q));
+const s=$('sort').value;list.sort((a,b)=>s==='low'?a.price-b.price:s==='high'?b.price-a.price:s==='new'?b.created-a.created:b.sold-a.sold);
+$('shopTitle').textContent=cat==='All'?'Trending karon':cat;$('empty').style.display=list.length?'none':'block';
+$('grid').innerHTML=list.map(p=>`<article class="card"><div class="cover" style="${coverStyle(p)}">${p.cover?'':esc(p.label||p.cat)}</div><div class="cardBody"><span class="tag">${esc(p.cat)}${p.sample?' · Sample':''}</span><h3>${esc(p.title)}</h3><div class="meta">${esc(p.seller)} · ★ ${p.rating||'New'} · ${Number(p.sold||0).toLocaleString()} sold</div><div class="priceRow"><span class="price">${peso(p.price)}</span><span class="row"><button class="btn ghost small" onclick="detail('${p.id}')">View</button><button class="btn rust small" onclick="addCart('${p.id}')">Buy</button></span></div></div></article>`).join('');updateBadge()}
+function detail(id){const p=db.products.find(x=>x.id===id);if(!p)return;$('detailBox').innerHTML=`<div class="detail"><div class="cover" style="${coverStyle(p)}">${p.cover?'':esc(p.label||p.cat)}</div><div><span class="tag">${esc(p.cat)}${p.sample?' · Sample listing':''}</span><h2>${esc(p.title)}</h2><p class="meta">by ${esc(p.seller)} · ★ ${p.rating||'New'} · ${Number(p.sold||0).toLocaleString()} sold</p><p>${esc(p.desc)}</p><p class="price" style="font-size:34px">${peso(p.price)}</p><p class="muted">Delivery: seller sends the file/download link after GCash payment is verified.${p.gcash?'<br>Seller GCash: <b>'+esc(p.gcash)+'</b>':''}</p><div class="row"><button class="btn rust" onclick="addCart('${p.id}');go('cart')">Buy Now</button><button class="btn ghost" onclick="addCart('${p.id}')">Add to Cart</button></div></div></div>`;go('detail')}
+function addCart(id){if(!db.cart.includes(id))db.cart.push(id);save();updateBadge();toast('Added to cart.')}
+function removeCart(id){db.cart=db.cart.filter(x=>x!==id);save();renderCart();updateBadge()}
+function cartItems(){return db.cart.map(id=>db.products.find(p=>p.id===id)).filter(Boolean)}
+function updateBadge(){$('cartBadge').textContent=db.cart.length}
+function cartHTML(items,removable){return items.length?items.map(p=>`<div class="cartItem"><div class="thumb" style="${coverStyle(p)}">${p.cover?'':esc(p.label||'')}</div><div style="flex:1"><b>${esc(p.title)}</b><div class="meta">${esc(p.seller)}${p.gcash?' · GCash '+esc(p.gcash):' · GCash: message seller'}</div></div><b class="price">${peso(p.price)}</b>${removable?`<button class="btn ghost small" onclick="removeCart('${p.id}')">Remove</button>`:''}</div>`).join(''):'<p class="muted">Cart is empty.</p>'}
+function renderCart(){const items=cartItems();$('cartList').innerHTML=cartHTML(items,true);$('cartTotal').textContent='Total: '+peso(items.reduce((a,p)=>a+p.price,0))}
+function renderCheckout(){const items=cartItems();$('checkoutList').innerHTML=cartHTML(items,false);$('checkoutTotal').textContent='Total to send via GCash: '+peso(items.reduce((a,p)=>a+p.price,0))}
+function placeOrder(e){e.preventDefault();const items=cartItems();if(!items.length)return toast('Cart is empty.');
+const order={id:'BP'+Date.now().toString(36).toUpperCase(),date:new Date().toLocaleString(),buyer:$('coName').value,email:$('coEmail').value,gcash:$('coGcash').value,ref:$('coRef').value,note:$('coNote').value,status:'Pending verification',total:items.reduce((a,p)=>a+p.price,0),items:items.map(p=>({id:p.id,title:p.title,price:p.price,seller:p.seller,sellerEmail:p.sellerEmail||''}))};
+db.orders.unshift(order);db.cart=[];save();updateBadge();toast('Order '+order.id+' placed — pending seller verification.');go('orders')}
+function authTab(t){$('loginForm').style.display=t==='login'?'grid':'none';$('regForm').style.display=t==='reg'?'grid':'none';$('tabLogin').className='btn'+(t==='login'?'':' ghost');$('tabReg').className='btn'+(t==='reg'?'':' ghost')}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 'h'+h}
+function register(e){e.preventDefault();const email=$('rgEmail').value.trim().toLowerCase();if(db.users.some(u=>u.email===email))return toast('Email already registered on this device. Login instead.');
+db.users.push({name:$('rgName').value.trim(),email,gcash:$('rgGcash').value.trim(),pass:hash($('rgPass').value)});db.session=email;save();renderAuth();toast('Seller account created.');go('sell')}
+function login(e){e.preventDefault();const email=$('liEmail').value.trim().toLowerCase();const u=db.users.find(x=>x.email===email&&x.pass===hash($('liPass').value));if(!u)return toast('Wrong email or password on this device.');db.session=email;save();renderAuth();toast('Welcome back, '+u.name);go('sell')}
+function logout(){db.session='';save();renderAuth();toast('Logged out.')}
+function renderAuth(){const u=me();$('authBtn').textContent=u?u.name:'Login';$('sessionBox').innerHTML=u?`<div class="notice" style="margin-top:18px">Logged in as <b>${esc(u.name)}</b> (${esc(u.email)}) · GCash ${esc(u.gcash)}<div class="row" style="margin-top:10px"><button class="btn rust small" onclick="go('sell')">Seller Dashboard</button><button class="btn ghost small" onclick="logout()">Logout</button></div></div>`:''}
+function previewCover(e){const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const scale=Math.min(1,900/img.width);c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);coverData=c.toDataURL('image/jpeg',.82);$('coverPrev').src=coverData;$('coverPrev').style.display='block'};img.src=URL.createObjectURL(f)}
+function addProduct(e){e.preventDefault();const u=me();if(!u)return go('auth');
+const p={id:'p'+Date.now(),title:$('pTitle').value.trim(),cat:$('pCat').value,price:Number($('pPrice').value),label:($('pLabel').value.trim()||$('pCat').value).toUpperCase(),desc:$('pDesc').value.trim(),seller:u.name,sellerEmail:u.email,gcash:u.gcash,rating:0,sold:0,cover:coverData,grad:GRADS[Math.floor(Math.random()*GRADS.length)],sample:false,created:Date.now()};
+db.products.unshift(p);save();coverData='';e.target.reset();$('coverPrev').style.display='none';renderProducts();renderDash();toast('Product published on this device.')}
+function deleteProduct(id){db.products=db.products.filter(p=>p.id!==id);db.cart=db.cart.filter(x=>x!==id);save();renderProducts();renderDash();renderAdmin();toast('Listing removed.')}
+function orderTable(orders,sellerMode){if(!orders.length)return '<p class="muted">No orders yet.</p>';
+return `<table><tr><th>Order</th><th>Items</th><th>Total</th><th>Status</th>${sellerMode?'<th>Action</th>':''}</tr>${orders.map(o=>`<tr><td><b>${o.id}</b><br><span class="meta">${esc(o.date)}<br>${esc(o.buyer)} · ${esc(o.email)}<br>GCash ref: ${esc(o.ref)}</span></td><td>${o.items.map(i=>esc(i.title)).join('<br>')}</td><td>${peso(o.total)}</td><td>${esc(o.status)}</td>${sellerMode?`<td>${o.status==='Pending verification'?`<button class="btn rust small" onclick="verifyOrder('${o.id}')">Verify payment</button>`:''}</td>`:''}</tr>`).join('')}</table>`}
+function verifyOrder(id){const o=db.orders.find(x=>x.id===id);if(o){o.status='Verified — send file to buyer';o.items.forEach(i=>{const p=db.products.find(x=>x.id===i.id);if(p)p.sold=(p.sold||0)+1});save();renderDash();renderProducts();toast('Payment verified. Send the file/link to the buyer email.')}}
+function renderDash(){const u=me();$('dashGate').innerHTML=u?`<p class="muted">Shop: <b>${esc(u.name)}</b> · GCash ${esc(u.gcash)} · <button class="btn ghost small" onclick="logout();renderDash()">Logout</button></p>`:`<div class="notice">Login or register as a seller first. <button class="btn rust small" onclick="go('auth')">Seller Login / Register</button></div>`;
+$('dashBody').style.display=u?'block':'none';if(!u)return;
+const mine=db.products.filter(p=>p.sellerEmail===u.email);
+const myOrders=db.orders.filter(o=>o.items.some(i=>i.sellerEmail===u.email));
+const earn=myOrders.filter(o=>o.status.startsWith('Verified')).reduce((a,o)=>a+o.items.filter(i=>i.sellerEmail===u.email).reduce((x,i)=>x+i.price,0),0);
+$('stEarn').textContent=peso(earn);$('stOrders').textContent=myOrders.length;$('stProducts').textContent=mine.length;$('stPending').textContent=myOrders.filter(o=>o.status==='Pending verification').length;
+$('myProducts').innerHTML=mine.length?`<table><tr><th>Product</th><th>Category</th><th>Price</th><th>Action</th></tr>${mine.map(p=>`<tr><td><b>${esc(p.title)}</b></td><td>${esc(p.cat)}</td><td>${peso(p.price)}</td><td><button class="btn ghost small" onclick="detail('${p.id}')">View</button> <button class="btn ghost small" onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`).join('')}</table>`:'<p class="muted">No products yet — add your first above.</p>';
+$('sellerOrders').innerHTML=orderTable(myOrders,true)}
+function renderOrders(){$('myOrders').innerHTML=orderTable(db.orders,false)}
+function renderAdmin(){$('adProducts').textContent=db.products.length;$('adOrders').textContent=db.orders.length;$('adSellers').textContent=db.users.length;
+$('adminList').innerHTML=`<table><tr><th>Product</th><th>Seller</th><th>Price</th><th>Action</th></tr>${db.products.map(p=>`<tr><td><b>${esc(p.title)}</b>${p.sample?' <span class="tag">Sample</span>':''}</td><td>${esc(p.seller)}</td><td>${peso(p.price)}</td><td><button class="btn ghost small" onclick="deleteProduct('${p.id}')">Remove</button></td></tr>`).join('')}</table>`}
+renderCats();renderProducts();renderNav('home');renderAuth();updateBadge();
+</script></body></html>
